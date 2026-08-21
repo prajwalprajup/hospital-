@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HMS Enterprise - Patient Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#003366",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1923",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 bg-primary dark:bg-slate-900 flex flex-col border-r border-white/10">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-white/10 rounded p-1.5">
+<span class="material-symbols-outlined text-white text-2xl">medical_services</span>
+</div>
+<div>
+<h1 class="text-white text-base font-bold leading-tight uppercase tracking-wider">HMS Enterprise</h1>
+<p class="text-white/60 text-[10px] font-medium uppercase tracking-widest">Medical Admin Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors" href="/maindashboard">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/10 text-white" href="/patient">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors" href="/appointment">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="text-sm font-medium">Appointments</span>
+</a>
+
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5 mb-3">
+<div class="h-8 w-8 rounded-full bg-primary/40 flex items-center justify-center text-xs font-bold text-white overflow-hidden flex-shrink-0">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p id="user-name" class="text-xs font-semibold text-white truncate">Loading...</p>
+<p id="user-role" class="text-[10px] text-white/50 truncate">User Role</p>
+</div>
+</div>
+<button onclick="logout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-red-600/20 hover:text-red-300 transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-primary/10 flex items-center justify-between px-6 flex-shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold text-slate-800 dark:text-white">Patient Directory</h2>
+<span class="bg-primary/10 text-primary text-[11px] font-bold px-2 py-0.5 rounded">1,284 Total Records</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-9 h-9 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</button>
+<div class="h-8 w-[1px] bg-primary/10 mx-1"></div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                        New Patient
+                    </button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-auto p-6 space-y-4">
+<!-- Filters Bar -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-primary/10 shadow-sm space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Search by ID, name, or phone..." type="text"/>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">date_range</span>
+</span>
+<select class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded appearance-none focus:ring-1 focus:ring-primary outline-none">
+<option>All Time</option>
+<option>Last 30 Days</option>
+<option>Last 6 Months</option>
+<option>Year to Date</option>
+</select>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+</span>
+<select class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded appearance-none focus:ring-1 focus:ring-primary outline-none">
+<option>Status: All</option>
+<option>Inpatient</option>
+<option>Outpatient</option>
+<option>Emergency</option>
+<option>Discharged</option>
+</select>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+</span>
+<select class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded appearance-none focus:ring-1 focus:ring-primary outline-none">
+<option>Disease: All</option>
+<option>Cardiology</option>
+<option>Diabetes</option>
+<option>Hypertension</option>
+<option>Respiratory</option>
+</select>
+</div>
+</div>
+<!-- Batch Actions & Secondary Controls -->
+<div class="flex items-center justify-between border-t border-primary/5 pt-4">
+<div class="flex items-center gap-4">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Select All</span>
+</label>
+<div class="h-4 w-[1px] bg-primary/10"></div>
+<span class="text-xs text-slate-500 font-medium">0 Selected</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                Export CSV
+                            </button>
+<button class="flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+                                Export PDF
+                            </button>
+</div>
+</div>
+</div>
+<!-- Patient Table -->
+<div class="bg-white dark:bg-slate-900 rounded-lg border border-primary/10 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-primary/10">
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-12 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Patient ID</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Patient Details</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Contact</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Last Visit</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Condition</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+<th class="px-4 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-4 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-4">
+<span class="font-mono text-xs font-bold text-primary dark:text-primary-300 bg-primary/5 px-2 py-1 rounded">#PT-8231</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex-shrink-0 bg-cover bg-center" data-alt="Patient avatar image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBDWKJHL3tqIFw0inADRUuTUuEIUY-mOCwbVAdiD0N_CqwfbdIC_ciYj2nOleqqMFfQtec7X1nJrTqFxnypG5LsdC7RGI4zAnjfEBy8w44j6ALYadCeufwoxdfV1JA5e8fywITl-xU0XUYcEzLBpDWPs3L678g6yk5ww4vblXEBO_VHHWTeb_6DhTA-i505mhIRB-zoLm7KFCJTchD5L2Yp1_5HhvBC7VBqGcXoPM69iFC5HpB37Q8zPm0fcDcsveChLg1oKmRGgq7L')"></div>
+<div>
+<div class="text-sm font-bold text-slate-800 dark:text-slate-100">Alexander Thorne</div>
+<div class="text-[10px] text-slate-500">M • 42y • O+</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="text-xs text-slate-600 dark:text-slate-400">+1 555-0128</div>
+<div class="text-[10px] text-slate-400">a.thorne@email.com</div>
+</td>
+<td class="px-4 py-4">
+<div class="text-xs font-medium text-slate-600 dark:text-slate-400">Oct 12, 2023</div>
+<div class="text-[10px] text-slate-400">10:30 AM</div>
+</td>
+<td class="px-4 py-4">
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Hypertension</span>
+</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="w-1 h-1 rounded-full bg-green-600"></span> Outpatient
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-4 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-4">
+<span class="font-mono text-xs font-bold text-primary dark:text-primary-300 bg-primary/5 px-2 py-1 rounded">#PT-8232</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex-shrink-0 bg-cover bg-center" data-alt="Patient avatar image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO8YxSfxh5EnjM0I0zeLCeUNMKPlLGu2XwerEsF-uMUjbHKn-lIKJRb4kp4XBo3LrSMNqGDFjGffQt2B9mDRuaMYwrLHY8Nk8ob8hl1rJH3MLSCBD9zcTdNTIyinjAIdxDcbUarpzS5T-3LeNTNsjUCJ9s3WLXr6B64nPzLx2psY7lpiLRYdkSzv4mw-uepdvRe3VM0nIN7ssHXwX9UVukgvhtLgeJ6FKRE4XNSDAre-wcQR6QoZ5SHZyFok5LTOe4waiw2Y8Q0naR')"></div>
+<div>
+<div class="text-sm font-bold text-slate-800 dark:text-slate-100">Elena Rodriguez</div>
+<div class="text-[10px] text-slate-500">F • 29y • AB-</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="text-xs text-slate-600 dark:text-slate-400">+1 555-0199</div>
+<div class="text-[10px] text-slate-400">elena.r@email.com</div>
+</td>
+<td class="px-4 py-4">
+<div class="text-xs font-medium text-slate-600 dark:text-slate-400">Oct 14, 2023</div>
+<div class="text-[10px] text-slate-400">09:15 AM</div>
+</td>
+<td class="px-4 py-4">
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Diabetes T1</span>
+</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+<span class="w-1 h-1 rounded-full bg-amber-600"></span> Inpatient
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-4 py-4 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-4">
+<span class="font-mono text-xs font-bold text-primary dark:text-primary-300 bg-primary/5 px-2 py-1 rounded">#PT-8235</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex-shrink-0 bg-cover bg-center" data-alt="Patient avatar image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6GmM6Geju0QLvLLBqtOZcOrr1sx7nZISYK9XWd_kcYnpEuuysbAx48bSqXeS5Hfmd9mER_jb3-hH8GUyswiEHArIxPKdir1CQlYGBU3RXf8zl-Oq_wLph4FkjxM25CbW-Tx9LNRfxGim4HQ4MIFdD1-W8DkNa9OIhTP3pRSPIhRWIrjH5pXo-qI0YCLcnpdv4lVUcWH3HuSaOZ-v3bzg_0_JfzpsMbuNiwMUdZXpT4iB6FYUtX7Wr4Ic34PkLkC0ACoTCEAY1bXhx')"></div>
+<div>
+<div class="text-sm font-bold text-slate-800 dark:text-slate-100">Marcus Sterling</div>
+<div class="text-[10px] text-slate-500">M • 67y • B+</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="text-xs text-slate-600 dark:text-slate-400">+1 555-0442</div>
+<div class="text-[10px] text-slate-400">m.sterling@email.com</div>
+</td>
+<td class="px-4 py-4">
+<div class="text-xs font-medium text-slate-600 dark:text-slate-400">Oct 14, 2023</div>
+<div class="text-[10px] text-slate-400">02:45 PM</div>
+</td>
+<td class="px-4 py-4">
+<span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Post-Op Recovery</span>
+</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">
+<span class="w-1 h-1 rounded-full bg-red-600"></span> Emergency
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-slate-50 dark:bg-slate-800/50 px-6 py-4 border-t border-primary/10 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500 font-medium">Show</span>
+<select class="text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded px-2 py-1 focus:ring-primary outline-none">
+<option>50 per page</option>
+<option>100 per page</option>
+<option>200 per page</option>
+</select>
+<span class="text-xs text-slate-500 font-medium">of 1,284 records</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-primary/5 text-slate-400 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]">first_page</span>
+</button>
+<button class="p-1 rounded hover:bg-primary/5 text-slate-400 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<div class="flex items-center gap-1 mx-2">
+<button class="w-7 h-7 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-primary/5 text-slate-600 dark:text-slate-400 text-xs font-bold transition-colors">2</button>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-primary/5 text-slate-600 dark:text-slate-400 text-xs font-bold transition-colors">3</button>
+<span class="text-slate-400 px-1 text-xs">...</span>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-primary/5 text-slate-600 dark:text-slate-400 text-xs font-bold transition-colors">26</button>
+</div>
+<button class="p-1 rounded hover:bg-primary/5 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+<button class="p-1 rounded hover:bg-primary/5 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">last_page</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+    // Fetch and display user profile information
+    async function loadUserProfile() {
+        try {
+            const response = await fetch('/api/user/profile');
+            if (response.ok) {
+                const user = await response.json();
+                document.getElementById('user-name').textContent = user.name || 'User';
+                document.getElementById('user-role').textContent = user.role || 'Staff';
+            } else if (response.status === 401) {
+                // Not authenticated, redirect to login
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error loading user profile:', error);
+        }
+    }
+
+    // Handle logout
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            window.location.href = '/logout';
+        }
+    }
+
+    // Load user profile on page load
+    document.addEventListener('DOMContentLoaded', loadUserProfile);
+</script>
+</body></html>

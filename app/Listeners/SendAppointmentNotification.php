@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Listeners;
+
+use App\Events\AppointmentBooked;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\InteractsWithQueue;
+
+class SendAppointmentNotification
+{
+    /**
+     * Create the event listener.
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Handle the event.
+     */
+    public function handle(AppointmentBooked $event): void
+    {
+        //
+    }
+}

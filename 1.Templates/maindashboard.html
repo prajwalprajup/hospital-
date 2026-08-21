@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HMS Enterprise | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#003366",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1923",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 bg-primary dark:bg-slate-900 flex flex-col border-r border-primary/10">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-white/10 rounded p-1.5">
+<span class="material-symbols-outlined text-white text-2xl">medical_services</span>
+</div>
+<div>
+<h1 class="text-white text-base font-bold leading-tight uppercase tracking-wider">HMS Enterprise</h1>
+<p class="text-white/60 text-[10px] font-medium uppercase tracking-widest">Medical Admin Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/10 text-white" href="/maindashboard">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors" href="/patient">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors" href="/appointment">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="text-sm font-medium">Appointments</span>
+</a>
+
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5 mb-3">
+<div class="h-8 w-8 rounded-full bg-primary/40 flex items-center justify-center text-xs font-bold text-white overflow-hidden flex-shrink-0">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p id="user-name" class="text-xs font-semibold text-white truncate">Loading...</p>
+<p id="user-role" class="text-[10px] text-white/50 truncate">User Role</p>
+</div>
+</div>
+<button onclick="logout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-red-600/20 hover:text-red-300 transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-slate-800 border-none rounded focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-slate-500" placeholder="Search patients, doctors, or reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-slate-900 dark:text-slate-100">Monday, 24 May</p>
+<p class="text-[10px] text-slate-500 font-medium">10:45 AM</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8">
+<!-- Welcome Section -->
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Dashboard Overview</h2>
+<p class="text-slate-500 text-sm">Live hospital performance and resource management metrics.</p>
+</div>
+<!-- Key Metrics Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Total Patients Card -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-100 px-2 py-1 rounded">+12%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Patients Today</p>
+<div class="flex items-end gap-2 mt-1">
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100">128</p>
+<div class="flex -space-x-2 pb-1 overflow-hidden">
+<img class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-slate-900" data-alt="Patient avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0F9PJwLiwxfBqdCxiwHoijUyubMrurDLy-pTay5Mka0_rOK3rrUVBu16RnFcg7SaNclEzKAmvd5fP6ofSHN_ApP534hLS7EMaxyFamHwhjuxIj4jdPoSttQDC6YjjUBxtDkX2wIyE_6ghwzAGDhFp4z381uBgD4qov1jgNkEv9sZePzttubWZiAkwR5IXD40m_NYmAlhhc1LJXvyyuHtvt2OMvm3nF2owIbDrXaDSTd5D_7hS_2rtNwuj8J4ENbtoOJLgHjR3nToy"/>
+<img class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-slate-900" data-alt="Patient avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5GKfEmD4ZLiDjDrll19uwSErpJX2rPBaXYJcz1IQtpMNDKJwtG1-Q02HIno9Dz_zTyIHvlsho192I614gyzFFdzD4wYxEnmim9_n2MBoPf2Lb4lHbWvBrF0gq-zO-l19O6PMEbAtDih0lrw-l6F2Dv6LTo2e0HGlvzYTWwZZi3GkilPNrwudN8jeDtLTgWJ6kTLMjloNfNVqWMb92D9o55dWoGl0v5LgAFCmircgpfwf9xPojk0BbARjLxixD30Bbkt4NwvEJM01t"/>
+<img class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-slate-900" data-alt="Patient avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA83KryAHTpQS-5zynvVQSpv37CO4hhR4Qj5sMsM4GZ-SYrJKxfyXKwgRjfqTosjqSmxwz0aCRmY3baZlWTP6HxH58t-WR-r9xuumblcmwmk_eLLBl7Ez_G9D3Sm_9i3sHTjVdVM_gh7ylxKu2qDXf9mfpqwdxKr789HD_PNVujJvjG3hmB4VzOoAItlpB9M2uFUi9LEWG5Ol-DcNQCyq_hsny9DZcIFU9b5lFi8g0Mxf4mkS2gWcuzR0ilEgjuQAboh2gBa4xbGye0"/>
+</div>
+</div>
+</div>
+
+<!-- Appointments Card -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">event_available</span>
+</div>
+<span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-1 rounded">-5%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Appointments Today</p>
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">42</p>
+<p class="text-[10px] text-slate-400 mt-1 font-medium">Next: 11:30 AM (Cardiology)</p>
+</div>
+<!-- Available Beds Card -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">bed</span>
+</div>
+<span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded">Normal</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Available Beds</p>
+<div class="mt-1">
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100">15/50</p>
+<div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 70%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats Row -->
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-3 bg-white dark:bg-slate-900 px-6 py-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex-1 min-w-[200px]">
+<div class="size-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">stethoscope</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100 leading-tight">24</p>
+<p class="text-xs font-medium text-slate-500">Doctors Online</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white dark:bg-slate-900 px-6 py-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex-1 min-w-[200px]">
+<div class="size-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100 leading-tight">18 <span class="text-xs font-medium">mins</span></p>
+<p class="text-xs font-medium text-slate-500">Avg. Wait Time</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white dark:bg-slate-900 px-6 py-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex-1 min-w-[200px]">
+<div class="size-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">emergency_home</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-slate-900 dark:text-slate-100 leading-tight">3</p>
+<p class="text-xs font-medium text-slate-500">Active Emergencies</p>
+</div>
+</div>
+</div>
+<!-- Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Patient Footfall (Bar) -->
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Patient Footfall</h3>
+<p class="text-xs text-slate-500">Weekly visit tracking across departments</p>
+</div>
+<select class="text-xs font-bold bg-background-light dark:bg-slate-800 border-none rounded py-1 px-3">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="flex items-end justify-between h-48 gap-3 px-2">
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t h-[40%] group-hover:bg-primary transition-colors relative">
+<span class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">120</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t h-[85%] group-hover:bg-primary transition-colors relative">
+<span class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">340</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t h-[65%] group-hover:bg-primary transition-colors relative">
+<span class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">210</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t h-[50%] group-hover:bg-primary transition-colors relative">
+<span class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">180</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t h-[75%] group-hover:bg-primary transition-colors relative">
+<span class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">290</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Fri</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary rounded-t h-[100%] relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">420</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Sat</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t h-[20%] group-hover:bg-primary transition-colors relative">
+<span class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded">60</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">Sun</span>
+</div>
+</div>
+</div>
+<!-- Bed Occupancy (Doughnut style) -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 mb-1">Bed Occupancy</h3>
+<p class="text-xs text-slate-500 mb-8">Current usage by category</p>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Circular Graphic Placeholder -->
+<div class="size-40 rounded-full border-[12px] border-primary flex items-center justify-center border-l-slate-200 dark:border-l-slate-800">
+<div class="text-center">
+<p class="text-2xl font-bold">70%</p>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Occupied</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-8">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary"></div>
+<p class="text-xs font-medium text-slate-600 dark:text-slate-400">ICU (90%)</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary/60"></div>
+<p class="text-xs font-medium text-slate-600 dark:text-slate-400">General (65%)</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary/30"></div>
+<p class="text-xs font-medium text-slate-600 dark:text-slate-400">Surgery (55%)</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<p class="text-xs font-medium text-slate-600 dark:text-slate-400">Others (30%)</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto py-6 px-8 border-t border-slate-200 dark:border-slate-800 text-center">
+<p class="text-xs text-slate-400 font-medium tracking-wide">© 2024 HMS Enterprise Systems. All rights reserved. Secure Medical Portal v2.4.1</p>
+</footer>
+</main>
+</div>
+
+<script>
+    // Fetch and display user profile information
+    async function loadUserProfile() {
+        try {
+            const response = await fetch('/api/user/profile');
+            if (response.ok) {
+                const user = await response.json();
+                document.getElementById('user-name').textContent = user.name || 'User';
+                document.getElementById('user-role').textContent = user.role || 'Staff';
+            } else if (response.status === 401) {
+                // Not authenticated, redirect to login
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error loading user profile:', error);
+        }
+    }
+
+    // Handle logout
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            window.location.href = '/logout';
+        }
+    }
+
+    // Load user profile on page load
+    document.addEventListener('DOMContentLoaded', loadUserProfile);
+</script>
+</body></html>

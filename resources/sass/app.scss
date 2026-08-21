@@ -1,0 +1,16 @@
+// Variables
+// ...
+
+// Layer Promoters & Repaint Isolation
+.sidebar, .main-content {
+    will-change: transform;
+    contain: content;
+}
+
+.loading-overlay {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+// Bootstrap
+@import "bootstrap/scss/bootstrap";
